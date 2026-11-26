@@ -1,92 +1,47 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login</title>
-    <style>
-        * { box-sizing: border-box; }
+<x-guest-layout>
+    <!-- Session Status -->
+    <x-auth-session-status class="mb-4" :status="session('status')" />
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #f3f4f6;
-            font-family: Arial, sans-serif;
-        }
+    <form method="POST" action="{{ route('login') }}">
+        @csrf
 
-        .login-box {
-            width: 100%;
-            max-width: 360px;
-            background: #fff;
-            padding: 32px;
-            border-radius: 10px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-        }
+        <!-- Email Address -->
+        <div>
+            <x-input-label for="email" :value="__('Email')" />
+            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
+            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+        </div>
 
-        .login-box h2 {
-            margin: 0 0 24px;
-            text-align: center;
-        }
+        <!-- Password -->
+        <div class="mt-4">
+            <x-input-label for="password" :value="__('Password')" />
 
-        .login-box label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 14px;
-        }
+            <x-text-input id="password" class="block mt-1 w-full"
+                            type="password"
+                            name="password"
+                            required autocomplete="current-password" />
 
-        .login-box input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 16px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 14px;
-        }
+            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+        </div>
 
-        .login-box button {
-            width: 100%;
-            padding: 10px;
-            border: none;
-            border-radius: 6px;
-            background: #2563eb;
-            color: #fff;
-            font-size: 15px;
-            cursor: pointer;
-        }
+        <!-- Remember Me -->
+        <div class="block mt-4">
+            <label for="remember_me" class="inline-flex items-center">
+                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
+                <span class="ml-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
+            </label>
+        </div>
 
-        .login-box button:hover { background: #1d4ed8; }
+        <div class="flex items-center justify-end mt-4">
+            @if (Route::has('password.request'))
+                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
+                    {{ __('Forgot your password?') }}
+                </a>
+            @endif
 
-        .error {
-            margin-bottom: 16px;
-            padding: 10px;
-            border-radius: 6px;
-            background: #fee2e2;
-            color: #b91c1c;
-            font-size: 14px;
-        }
-    </style>
-</head>
-<body>
-    <div class="login-box">
-        <h2>Login Perpustakaan Digital</h2>
-
-        @if($errors->any())
-            <div class="error">{{ $errors->first() }}</div>
-        @endif
-
-        <form action="/login" method="POST">
-            @csrf
-            <label>Email</label>
-            <input type="email" name="email" value="{{ old('email') }}" required>
-
-            <label>Password</label>
-            <input type="password" name="password" required>
-
-            <button type="submit">Masuk</button>
-        </form>
-    </div>
-</body>
-</html>
+            <x-primary-button class="ml-3">
+                {{ __('Log in') }}
+            </x-primary-button>
+        </div>
+    </form>
+</x-guest-layout>
